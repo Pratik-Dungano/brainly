@@ -1,0 +1,202 @@
+/* Header Component Styles */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: transparent;
+  border-bottom: none;
+  padding: var(--spacing-sm) 0;
+  transition: all 0.3s ease;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+
+/* Logo Styles */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: var(--font-weight-bold);
+  font-size: 1.25rem;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--primary-green);
+}
+
+.logo-text {
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+}
+
+/* Navigation Styles */
+.navigation {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 0;
+  margin: 0;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: var(--font-weight-medium);
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  position: relative;
+  white-space: nowrap;
+  background: transparent;
+}
+
+.nav-link:hover {
+  color: rgba(0, 0, 0, 0.7);
+  background: transparent;
+}
+
+.nav-link.active {
+  color: rgba(0, 0, 0, 1);
+  background: transparent;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Contact Button Styles */
+.header-cta {
+  display: flex;
+  align-items: center;
+}
+
+/* Button styles handled by Button component */
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--white);
+  margin: 3px 0;
+  transition: all 0.3s ease;
+  border-radius: 1px;
+}
+
+.mobile-menu-toggle:hover span {
+  background: var(--light-green);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .nav-menu {
+    gap: var(--spacing-md);
+  }
+  
+  .nav-link {
+    font-size: 0.85rem;
+    padding: var(--spacing-xs);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: var(--spacing-xs) 0;
+  }
+  
+  .navigation {
+    display: none;
+  }
+  
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  
+  .logo {
+    font-size: 1.125rem;
+  }
+  
+  /* Button responsive styles handled by Button component */
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    gap: var(--spacing-sm);
+  }
+  
+  /* Mobile button styles handled by Button component */
+}
+
+/* Scroll Effect */
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Logo color change on scroll */
+.header.scrolled .logo {
+  color: var(--dark-gray);
+}
+
+.header.scrolled .logo-icon {
+  color: var(--primary-green);
+}
+
+/* Navigation styling on scroll */
+.header.scrolled .nav-menu {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.header.scrolled .nav-link {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.header.scrolled .nav-link:hover {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.header.scrolled .nav-link.active {
+  color: rgba(0, 0, 0, 1);
+}
